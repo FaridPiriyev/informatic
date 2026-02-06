@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Informatic | Təhsil Platforması</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container">
+        <a href="/index.html"> <div class="logo">informatic</div></a>
+
+        <button class="hamburger" aria-label="Toggle menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <nav class="nav-links">
+          <a href="index.html" class="nav-link">Ana səhifə</a>
+          <a href="#questions" class="nav-link">Modullar</a>
+          <a href="#testimonials" class="nav-link">Rəylər</a>
+          <a href="#faq" class="nav-link">Suallar</a>
+          <a href="#contact" class="nav-link">Əlaqə</a>
+
+          <button id="theme-toggle" class="theme-btn">
+            <i class="fas fa-moon"></i>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="slider-section">
+        <div class="slider-wrap">
+          <div id="arrow-left" class="arrow">
+            <i class="fas fa-chevron-left"></i>
+          </div>
+          <div id="arrow-right" class="arrow">
+            <i class="fas fa-chevron-right"></i>
+          </div>
+
+          <div class="slide slide1 active">
+            <div class="slide-content">
+              <h2>Python Dünyasına Giriş</h2>
+              <p>Praktiki tapşırıqlarla proqramlaşdırmanı dərindən öyrən.</p>
+              <a href="/pythonPG/index.html" class="slider-btn"
+                >Dərslərə Başla</a
+              >
+            </div>
+          </div>
+
+          <div class="slide slide2">
+            <div class="slide-content">
+              <h2>Nəzəriyyədən Praktikaya</h2>
+              <p>Qəbul imtahanları üçün hazırlanmış xüsusi baza dərsləri.</p>
+              <a href="/nezeriBilik/nezeriBilik.html" class="slider-btn"
+                >İndi Öyrən</a
+              >
+            </div>
+          </div>
+
+          <div class="slide slide3">
+            <div class="slide-content">
+              <h2>Biliklərini Sına</h2>
+              <p>Hər mövzu üzrə onlarla yeni model test sualları.</p>
+              <a href="/testler/testler.html" class="slider-btn"
+                >Testləri Həll Et</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stats-section">
+        <div class="container">
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="icon-box">
+                <i class="fas fa-file-alt"></i>
+              </div>
+              <div class="counter-wrapper">
+                <span class="counter" data-target="1000">0</span>
+                <span class="plus">+</span>
+              </div>
+              <span class="stat-label">Test Sualları</span>
+            </div>
+            <div class="stat-item">
+              <div class="icon-box">
+                <i class="fas fa-book-open"></i>
+              </div>
+              <div class="counter-wrapper">
+                <span class="counter" data-target="16">0</span>
+              </div>
+              <span class="stat-label">Mövzu İzahı</span>
+            </div>
+            <div class="stat-item">
+              <div class="icon-box">
+                <i class="fas fa-code"></i>
+              </div>
+              <div class="counter-wrapper">
+                <span class="counter" data-target="30">0</span>
+              </div>
+              <span class="stat-label">Alqoritm</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="questions" class="cards-section">
+        <div class="container">
+          <h1 class="section-title">Öyrənmə Modulları</h1>
+
+          <div class="cards-grid">
+            <div class="card">
+              <img src="img/study.jpg" alt="Study" class="card-image" />
+
+              <h3 class="card-title">Nəzəri Biliklər</h3>
+
+              <p class="card-desc">
+                Qəbul proqramına uyğun baza biliklərini inkişaf etdir.
+              </p>
+
+              <a class="card-cta" href="/nezeriBilik/nezeriBilik.html">Başla</a>
+            </div>
+
+            <div class="card">
+              <img src="img/python.jpg" alt="Python" class="card-image" />
+
+              <h3 class="card-title">Python</h3>
+
+              <p class="card-desc">
+                Python proqramlaşdırma dilini praktika edərək öyrən.
+              </p>
+
+              <a class="card-cta" href="/pythonPG/index.html">Başla</a>
+            </div>
+
+            <div class="card">
+              <img src="img/exam.jpg" alt="Exam" class="card-image" />
+
+              <h3 class="card-title">Tapşırıqlar</h3>
+
+              <p class="card-desc">
+                Qəbul imtahanına uyğun hər mövzuya aid suallar.
+              </p>
+
+              <a class="card-cta" href="/testler/testler.html">Başla</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials">
+        <div class="container">
+          <h2 class="section-title">Şagirdlərimiz Nə Deyir?</h2>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+              <p class="testimonial-text">
+                "Python dərsləri çox maraqlı keçir. Əvvəllər kod yazmaqdan
+                qorxurdum, indi isə öz layihələrimi qura bilirəm."
+              </p>
+              <div class="student-info">
+                <img
+                  src="https://i.pravatar.cc/150?u=1"
+                  alt="Student"
+                  class="student-img"
+                />
+                <div>
+                  <h4 class="student-name">Aysu Məmmədova</h4>
+                  <p class="student-status">Abituriyent</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+              <p class="testimonial-text">
+                "İnformatika fənnini bu qədər sevirəcəyimi düşünməzdim. Test
+                bazası imtahan üçün əvəzedilməzdir."
+              </p>
+              <div class="student-info">
+                <img
+                  src="https://i.pravatar.cc/150?u=2"
+                  alt="Student"
+                  class="student-img"
+                />
+                <div>
+                  <h4 class="student-name">Kənan Əliyev</h4>
+                  <p class="student-status">11-ci sinif şagirdi</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="testimonial-card">
+              <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+              <p class="testimonial-text">
+                "Hər mövzunun izahı çox sadə və anlaşıqlıdır. Alqoritmləri başa
+                düşməyimdə bu saytın rolu böyükdür."
+              </p>
+              <div class="student-info">
+                <img
+                  src="https://i.pravatar.cc/150?u=3"
+                  alt="Student"
+                  class="student-img"
+                />
+                <div>
+                  <h4 class="student-name">Lalə Həsənova</h4>
+                  <p class="student-status">Abituriyent</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-section">
+        <div class="container">
+          <h2 class="section-title">Tez-tez Verilən Suallar</h2>
+          <div class="faq-container">
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Platformadan istifadə ödənişlidir?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Xeyr, platformamızdakı baza dərsləri və giriş testləri
+                  tamamilə ödənişsizdir. Şagirdlərin biliklərini artırması üçün
+                  açıq resursdur.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Dərslər hansı proqramı əhatə edir?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Dərslərimiz həm DİM qəbul proqramını, həm də müasir Python
+                  proqramlaşdırma əsaslarını əhatə edir. Həm abituriyentlər, həm
+                  də yeni başlayanlar üçün uyğundur.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Python dərsləri üçün əlavə proqram lazımdır?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Başlanğıc üçün heç bir proqram quraşdırmağa ehtiyac yoxdur.
+                  Saytımızdakı onlayn redaktor vasitəsilə birbaşa brauzerdə kod
+                  yaza bilərsiniz.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <h3>Yeni suallar və dərslər nə vaxt əlavə olunur?</h3>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Hər həftə sonu sistemimizə yeni model test sualları və mövzu
+                  izahları əlavə edilir. Yeniliklərdən xəbərdar olmaq üçün abunə
+                  ola bilərsiniz.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <div class="container">
+          <div class="contact-wrapper">
+            <div class="contact-info">
+              <h3>Suallarınız var?</h3>
+              <p>
+                Platforma ilə bağlı hər hansı təklif və ya iradınız varsa, bizə
+                yaza bilərsiniz.
+              </p>
+              <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <span>informatic.az@gmail.com</span>
+              </div>
+              <div class="info-item">
+                <i class="fas fa-location-dot"></i>
+                <span>Bakı, Azərbaycan</span>
+              </div>
+              <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+              </div>
+            </div>
+            <div class="contact-form">
+              <form id="contactForm">
+                <div class="form-group">
+                  <input type="text" placeholder="Adınız" required />
+                </div>
+                <div class="form-group">
+                  <input type="email" placeholder="E-mail" required />
+                </div>
+                <div class="form-group">
+                  <textarea
+                    rows="5"
+                    placeholder="Mesajınız"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                  Göndər <i class="fas fa-paper-plane"></i>
+                </button>
+              </form>
+              <div id="formStatus" class="form-status"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="logo">informatic</div>
+            <p>İnformatika və proqramlaşdırma dünyasına açılan qapınız.</p>
+          </div>
+          <div class="footer-links">
+            <h3>Sürətli Keçid</h3>
+            <ul>
+              <li><a href="#">Ana səhifə</a></li>
+              <li><a href="#">Modullar</a></li>
+              <li><a href="#">Haqqımızda</a></li>
+            </ul>
+          </div>
+          <div class="footer-links">
+            <h3>Resurslar</h3>
+            <ul>
+              <li><a href="#">Python</a></li>
+              <li><a href="#">Alqoritm</a></li>
+              <li><a href="#">PDF</a></li>
+            </ul>
+          </div>
+          <div class="footer-newsletter">
+            <h3>Abunə ol</h3>
+            <form class="newsletter-form">
+              <input type="email" placeholder="E-mail" required />
+              <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 <span>Informatic</span>. Bütün hüquqlar qorunur.</p>
+        </div>
+      </div>
+    </footer>
+
+    <button id="scroll-to-top" class="scroll-top-btn" aria-label="Back to top">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
+

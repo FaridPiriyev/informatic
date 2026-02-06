@@ -1,0 +1,57 @@
+.geri {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding: 8px 15px;
+  border-radius: 8px;
+  background: rgba(0, 27, 183, 0.05);
+  transition: all 0.3s ease;
+}
+
+.geri:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateX(-5px);
+}
+
+body.dark-mode .geri {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-dark);
+}
+
+body.dark-mode .geri:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.qayda-content section {
+  margin-bottom: 25px;
+  padding: 15px;
+  border-left: 4px solid var(--primary-color);
+  background: rgba(0, 27, 183, 0.03);
+  border-radius: 0 8px 8px 0;
+}
+
+.sual-box {
+  background: var(--card-light);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode .sual-box {
+  background: var(--card-dark);
+}
+
+.sual-box ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sual-box li {
+  padding: 5px 0;
+}

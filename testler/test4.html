@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>İnformatika: Ümumi Sınaq №2</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #6366f1;
+        --secondary: #f1f5f9;
+        --accent: #4f46e5;
+        --text: #0f172a;
+        --success: #10b981;
+        --danger: #ef4444;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        background-color: #f8fafc;
+        color: var(--text);
+        height: 100vh;
+        display: flex;
+        overflow: hidden;
+      }
+
+      .sidebar {
+        width: 320px;
+        background: white;
+        border-right: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+        box-shadow: 4px 0 10px rgba(0, 0, 0, 0.02);
+        z-index: 10;
+      }
+
+      .timer-display {
+        background: var(--primary);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      }
+
+      .palette-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .q-item {
+        aspect-ratio: 1;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+
+      .q-item.active {
+        border-color: var(--primary);
+        background: #eef2ff;
+        color: var(--primary);
+      }
+      .q-item.done {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+      .q-item.review-correct {
+        background: var(--success);
+        color: white;
+        border-color: var(--success);
+      }
+      .q-item.review-wrong {
+        background: var(--danger);
+        color: white;
+        border-color: var(--danger);
+      }
+
+      .finish-btn {
+        margin-top: auto;
+        background: #f1f5f9;
+        color: #64748b;
+        border: none;
+        padding: 16px;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .finish-btn:hover {
+        background: #fee2e2;
+        color: #ef4444;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 60px;
+        overflow-y: auto;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .meta-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .question-box h2 {
+        font-size: 1.6rem;
+        line-height: 1.4;
+        margin-bottom: 40px;
+      }
+
+      .options-list {
+        display: grid;
+        gap: 16px;
+      }
+
+      .opt-card {
+        padding: 18px 24px;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+      }
+
+      .opt-card:hover {
+        border-color: #cbd5e1;
+        background: white;
+      }
+      .opt-card.selected {
+        border-color: var(--primary);
+        background: #eef2ff;
+      }
+      .opt-card.correct {
+        border-color: var(--success);
+        background: #ecfdf5;
+      }
+      .opt-card.wrong {
+        border-color: var(--danger);
+        background: #fef2f2;
+      }
+
+      .nav-controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 50px;
+      }
+
+      .nav-btn {
+        padding: 14px 32px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .prev {
+        background: #e2e8f0;
+        color: #475569;
+      }
+      .next {
+        background: var(--primary);
+        color: white;
+      }
+      .nav-btn:disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+      }
+
+      #result-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        color: white;
+        text-align: center;
+      }
+
+      .result-card {
+        background: white;
+        color: var(--text);
+        padding: 50px;
+        border-radius: 24px;
+        max-width: 400px;
+        width: 90%;
+      }
+
+      .score-val {
+        font-size: 4rem;
+        font-weight: 900;
+        color: var(--primary);
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="result-overlay">
+      <div class="result-card">
+        <h3>İmtahan Tamamlandı</h3>
+        <div class="score-val" id="final-score">0/30</div>
+        <p id="result-comment">Yaxşı cəhd idi!</p>
+        <div style="margin-top: 30px; display: grid; gap: 10px">
+          <button class="nav-btn next" onclick="location.reload()">
+            Yenidən Başla
+          </button>
+          <button class="nav-btn prev" onclick="closeOverlay()">
+            Səhvlərə Bax
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="timer-display" id="timer">45:00</div>
+      <div class="palette-grid" id="palette"></div>
+      <button class="finish-btn" onclick="triggerFinish()">
+        İmtahanı Bitir
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <div class="meta-info">
+        <span id="q-count">Sual 1 / 30</span>
+        <span id="q-topic">Mövzu</span>
+      </div>
+
+      <div class="question-box">
+        <h2 id="question-text">Sual yüklənir...</h2>
+        <div class="options-list" id="options"></div>
+      </div>
+
+      <div class="nav-controls">
+        <button class="nav-btn prev" id="prev" onclick="move(-1)">
+          Geriyə
+        </button>
+        <button class="nav-btn next" id="next" onclick="move(1)">İrəli</button>
+      </div>
+    </main>
+
+    <script>
+      const data = [
+        {
+          t: "İnformasiya",
+          q: "Aşağıdakılardan hansı informasiyanın qiymətləndirmə meyarıdır (xassəsidir)?",
+          o: ["Diskretlik", "Analoqluq", "Aktuallıq", "Səslilik"],
+          c: 2,
+        },
+        {
+          t: "Say Sistemləri",
+          q: "Onaltılıq say sistemindəki 'F' ədədi ikilikdə nəyə bərabərdir?",
+          o: ["1110", "1111", "1010", "1001"],
+          c: 1,
+        },
+        {
+          t: "Kodlaşdırma",
+          q: "Unicode (UTF-16) sistemində 'İnformatika' sözü yaddaşda neçə bayt yer tutur?",
+          o: ["11 bayt", "22 bayt", "44 bayt", "5.5 bayt"],
+          c: 1,
+        },
+        {
+          t: "Modelləşdirmə",
+          q: "Yer kürəsinin qlobusu hansı model növünə aiddir?",
+          o: [
+            "İnformasiya modeli",
+            "Riyazi model",
+            "Maddi (Natur) model",
+            "Qrafik model",
+          ],
+          c: 2,
+        },
+        {
+          t: "Aparat Təminatı",
+          q: "Kompüter söndürüldükdə hansı yaddaş dərhal boşalır?",
+          o: ["HDD", "ROM", "SSD", "RAM"],
+          c: 3,
+        },
+        {
+          t: "Software",
+          q: "Aşağıdakılardan hansı servis proqramıdır (Utility)?",
+          o: ["Excel", "WinRAR", "Python", "Windows 11"],
+          c: 1,
+        },
+        {
+          t: "Əməliyyat Sistemləri",
+          q: "Faylın genişlənməsi (extension) nəyi müəyyən edir?",
+          o: [
+            "Faylın həcmini",
+            "Faylın tipini",
+            "Yaradılma tarixini",
+            "Müəllifini",
+          ],
+          c: 1,
+        },
+        {
+          t: "MS Word",
+          q: "Word proqramında yeni səhifəyə keçmək (Page Break) üçün qısa yol hansıdır?",
+          o: ["Ctrl + Enter", "Alt + Enter", "Shift + Enter", "Ctrl + Space"],
+          c: 0,
+        },
+        {
+          t: "MS Excel",
+          q: "Excel-də =SUM(A1:A3) düsturu nəyi hesablayır?",
+          o: [
+            "A1 və A3-ün hasilini",
+            "A1-dən A3-ə qədər cəmi",
+            "A1 və A3-ün fərqini",
+            "Ən böyük ədədi",
+          ],
+          c: 1,
+        },
+        {
+          t: "Verilənlər Bazası",
+          q: "VBMS-də (DBMS) 'Primary Key' (Açar sahə) nə üçün lazımdır?",
+          o: [
+            "Rəng vermək üçün",
+            "Məlumatları silmək üçün",
+            "Yazıların unikallığını təmin etmək üçün",
+            "Düstur yazmaq üçün",
+          ],
+          c: 2,
+        },
+        {
+          t: "Alqoritm",
+          q: "Dövri alqoritmin əsas xüsusiyyəti nədir?",
+          o: [
+            "Addımların bir dəfə yerinə yetirilməsi",
+            "Müəyyən hissənin təkrar olunması",
+            "Həmişə xətti olması",
+            "Nəticənin olmaması",
+          ],
+          c: 1,
+        },
+        {
+          t: "Python",
+          q: "Python-da `range(2, 10, 2)` funksiyası hansı ardıcıllığı yaradır?",
+          o: ["2, 4, 6, 8, 10", "2, 3, 4, 5", "2, 4, 6, 8", "10, 8, 6, 4, 2"],
+          c: 2,
+        },
+        {
+          t: "Şəbəkələr",
+          q: "HTTP protokolunun genişləndirilmiş və təhlükəsiz versiyası hansıdır?",
+          o: ["FTP", "HTTPS", "SMTP", "TCP/IP"],
+          c: 1,
+        },
+        {
+          t: "İnternet",
+          q: "URL nədir?",
+          o: [
+            "Brauzerin adı",
+            "İnternet provayderi",
+            "Veb-səhifənin unikal ünvanı",
+            "Axtarış mühərriki",
+          ],
+          c: 2,
+        },
+        {
+          t: "Veb",
+          q: "HTML-də mətnə keçid (link) vermək üçün hansı teqdən istifadə olunur?",
+          o: ["<link>", "<a>", "<img>", "<href>"],
+          c: 1,
+        },
+        {
+          t: "Təhlükəsizlik",
+          q: "Kompüterə kənardan icazəsiz girişin qarşısını alan divar necə adlanır?",
+          o: ["Antivirus", "Firewall (Brandmauer)", "Cookie", "Spam filter"],
+          c: 1,
+        },
+        {
+          t: "Hardware",
+          q: "BIOS harada saxlanılır?",
+          o: [
+            "Sərt diskdə",
+            "RAM-da",
+            "ROM (və ya Flash yaddaş) çipində",
+            "Prosessorun daxilində",
+          ],
+          c: 2,
+        },
+        {
+          t: "Python",
+          q: "Python-da şərh (comment) yazmaq üçün hansı simvoldan istifadə edilir?",
+          o: ["//", "/*", "#", "--"],
+          c: 2,
+        },
+        {
+          t: "Ümumi",
+          q: "1 Terabayt neçə Qiqabaytdır?",
+          o: ["1000 GB", "1024 GB", "2048 GB", "512 GB"],
+          c: 1,
+        },
+        {
+          t: "Software",
+          q: "Hansı proqram antivirus deyil?",
+          o: ["Kaspersky", "ESET", "Adobe Acrobat", "Avast"],
+          c: 2,
+        },
+        {
+          t: "Alqoritm",
+          q: "Alqoritmin hansı təqdimetmə üsulu daha çox vizualdır?",
+          o: ["Nəqli", "Proqram", "Blok-sxem", "Cədvəl"],
+          c: 2,
+        },
+        {
+          t: "Əməliyyat Sistemləri",
+          q: "Windows-da faylı səbətə atmadan birbaşa silmək üçün hansı düymələr sıxılır?",
+          o: ["Ctrl + Delete", "Shift + Delete", "Alt + F4", "Esc"],
+          c: 1,
+        },
+        {
+          t: "Veb",
+          q: "CSS-in açılışı nədir?",
+          o: [
+            "Color Style Sheets",
+            "Creative Style System",
+            "Cascading Style Sheets",
+            "Computer Style Sheets",
+          ],
+          c: 2,
+        },
+        {
+          t: "Say Sistemləri",
+          q: "Onluq say sistemindəki 8 ədədi ikilikdə neçədir?",
+          o: ["111", "1000", "1001", "1010"],
+          c: 1,
+        },
+        {
+          t: "Python",
+          q: "Python-da `len('Bakı')` funksiyasının nəticəsi nə olar?",
+          o: ["4", "5", "3", "0"],
+          c: 0,
+        },
+        {
+          t: "Word",
+          q: "Word-də mətni mərkəzə düzləndirmək üçün hansı kombinasiya istifadə olunur?",
+          o: ["Ctrl + L", "Ctrl + R", "Ctrl + E", "Ctrl + J"],
+          c: 2,
+        },
+        {
+          t: "Excel",
+          q: "Excel faylının minimal elementi nədir?",
+          o: ["Sətir", "Sütun", "Xana (Cell)", "Vərəq"],
+          c: 2,
+        },
+        {
+          t: "Şəbəkə",
+          q: "IP ünvan neçə hissədən (oktetdən) ibarətdir?",
+          o: ["2", "4", "8", "16"],
+          c: 1,
+        },
+        {
+          t: "Təhlükəsizlik",
+          q: "Fişinq (Phishing) nədir?",
+          o: [
+            "Kompüter sürətləndirici",
+            "Məlumatları oğurlamaq üçün saxta saytlar",
+            "Oyun növü",
+            "Video redaktor",
+          ],
+          c: 1,
+        },
+        {
+          t: "Yaddaş",
+          q: "Xarici yaddaş qurğusunu seçin:",
+          o: ["RAM", "Register", "SSD", "Cache"],
+          c: 2,
+        },
+      ];
+
+      let current = 0;
+      let answers = new Array(data.length).fill(null);
+      let time = 45 * 60;
+      let isFinished = false;
+
+      function init() {
+        renderPalette();
+        renderQuestion();
+        startTimer();
+      }
+
+      function renderPalette() {
+        const p = document.getElementById("palette");
+        p.innerHTML = "";
+        data.forEach((_, i) => {
+          const div = document.createElement("div");
+          div.className = "q-item";
+          div.innerText = i + 1;
+          div.id = `palette-${i}`;
+          div.onclick = () => {
+            if (!isFinished) goTo(i);
+          };
+          p.appendChild(div);
+        });
+      }
+
+      function renderQuestion() {
+        const q = data[current];
+        document.getElementById("q-count").innerText =
+          `Sual ${current + 1} / ${data.length}`;
+        document.getElementById("q-topic").innerText = q.t;
+        document.getElementById("question-text").innerText = q.q;
+
+        const opts = document.getElementById("options");
+        opts.innerHTML = "";
+        q.o.forEach((text, i) => {
+          const div = document.createElement("div");
+          div.className = "opt-card";
+          if (answers[current] === i) div.classList.add("selected");
+
+          if (isFinished) {
+            if (i === q.c) div.classList.add("correct");
+            else if (answers[current] === i) div.classList.add("wrong");
+          }
+
+          div.innerHTML = `<span>${String.fromCharCode(65 + i)}) ${text}</span>`;
+          div.onclick = () => select(i);
+          opts.appendChild(div);
+        });
+
+        document.getElementById("prev").disabled = current === 0;
+        document.getElementById("next").innerText =
+          current === data.length - 1 ? "Bitir" : "İrəli";
+
+        document
+          .querySelectorAll(".q-item")
+          .forEach((el) => el.classList.remove("active"));
+        document.getElementById(`palette-${current}`).classList.add("active");
+      }
+
+      function select(i) {
+        if (isFinished) return;
+        answers[current] = i;
+        document.getElementById(`palette-${current}`).classList.add("done");
+        renderQuestion();
+      }
+
+      function move(dir) {
+        if (dir === 1 && current === data.length - 1) {
+          triggerFinish();
+          return;
+        }
+        current += dir;
+        renderQuestion();
+      }
+
+      function goTo(i) {
+        current = i;
+        renderQuestion();
+      }
+
+      function startTimer() {
+        const tEl = document.getElementById("timer");
+        const interval = setInterval(() => {
+          if (isFinished) {
+            clearInterval(interval);
+            return;
+          }
+          time--;
+          let m = Math.floor(time / 60);
+          let s = time % 60;
+          tEl.innerText = `${m}:${s < 10 ? "0" + s : s}`;
+          if (time <= 0) triggerFinish();
+        }, 1000);
+      }
+
+      function triggerFinish() {
+        if (isFinished) return;
+        isFinished = true;
+        let score = 0;
+        data.forEach((q, i) => {
+          const pEl = document.getElementById(`palette-${i}`);
+          if (answers[i] === q.c) {
+            score++;
+            pEl.classList.add("review-correct");
+          } else {
+            pEl.classList.add("review-wrong");
+          }
+        });
+
+        document.getElementById("final-score").innerText = `${score}/30`;
+        document.getElementById("result-overlay").style.display = "flex";
+      }
+
+      function closeOverlay() {
+        document.getElementById("result-overlay").style.display = "none";
+        renderQuestion();
+      }
+
+      init();
+    </script>
+  </body>
+</html>

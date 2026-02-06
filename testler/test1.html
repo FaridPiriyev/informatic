@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ümumi Sınaq İmtahanı</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --secondary: #e2e8f0;
+        --text: #1e293b;
+        --bg: #f8fafc;
+        --success: #22c55e;
+        --danger: #ef4444;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .exam-container {
+        display: flex;
+        height: 100vh;
+      }
+
+      .sidebar {
+        width: 300px;
+        background: white;
+        border-right: 1px solid #cbd5e1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        flex-shrink: 0;
+      }
+
+      .timer-box {
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .question-palette {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .q-dot {
+        aspect-ratio: 1;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+      }
+
+      .q-dot:hover {
+        background: #f1f5f9;
+      }
+      .q-dot.active {
+        border-color: var(--primary);
+        border-width: 2px;
+        font-weight: bold;
+      }
+      .q-dot.answered {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+      .q-dot.correct {
+        background: var(--success);
+        color: white;
+        border-color: var(--success);
+      }
+      .q-dot.wrong {
+        background: var(--danger);
+        color: white;
+        border-color: var(--danger);
+      }
+
+      .finish-btn {
+        background: var(--danger);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: auto;
+      }
+
+      .question-area {
+        flex: 1;
+        padding: 40px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        color: #64748b;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .question-text {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 30px;
+        line-height: 1.5;
+      }
+
+      .options-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .option {
+        padding: 15px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 1.05rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .option:hover {
+        background: #f8fafc;
+        border-color: #94a3b8;
+      }
+      .option.selected {
+        border-color: var(--primary);
+        background: #eef2ff;
+      }
+
+      .option.correct {
+        border-color: var(--success);
+        background: #dcfce7;
+      }
+      .option.wrong {
+        border-color: var(--danger);
+        background: #fee2e2;
+      }
+
+      .nav-buttons {
+        margin-top: 40px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+      .btn-secondary {
+        background: #cbd5e1;
+        color: var(--text);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      #result-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        z-index: 100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      .score-circle {
+        width: 150px;
+        height: 150px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="result-screen">
+      <div class="score-circle" id="score-text">0/30</div>
+      <h2>İmtahan Bitdi!</h2>
+      <p id="result-msg">Nəticəniz hesablanır...</p>
+      <div style="margin-top: 20px; display: flex; gap: 10px">
+        <button class="btn btn-secondary" onclick="location.reload()">
+          Yenidən Başla
+        </button>
+        <button class="btn btn-primary" onclick="showReview()">
+          Səhvlərə Bax
+        </button>
+      </div>
+    </div>
+
+    <div class="exam-container">
+      <aside class="sidebar">
+        <div class="timer-box">
+          <i class="fa-regular fa-clock"></i>
+          <span id="timer">45:00</span>
+        </div>
+        <div class="question-palette" id="palette"></div>
+        <button class="finish-btn" onclick="finishExam()">
+          İmtahanı Bitir
+        </button>
+      </aside>
+
+      <main class="question-area">
+        <div class="question-header">
+          <span>Sual <span id="q-number">1</span>/30</span>
+          <span id="q-topic">Mövzu: Yüklənir...</span>
+        </div>
+
+        <div class="question-text" id="q-text">Sual yüklənir...</div>
+        <div class="options-grid" id="options"></div>
+
+        <div class="nav-buttons">
+          <button
+            class="btn btn-secondary"
+            id="prevBtn"
+            onclick="changeQuestion(-1)"
+            disabled
+          >
+            Geriyə
+          </button>
+          <button
+            class="btn btn-primary"
+            id="nextBtn"
+            onclick="changeQuestion(1)"
+          >
+            İrəli
+          </button>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          id: 1,
+          topic: "İnformasiya",
+          text: "1. İnformasiyanın xassələrinə hansı aid deyil?",
+          options: ["Tamlıq", "Obyektivlik", "Diskretlik", "Kəsilməzlik"],
+          correct: 3,
+        },
+        {
+          id: 2,
+          topic: "Say Sistemləri",
+          text: "2. Kompüterdə əsasən hansı say sistemindən istifadə olunur?",
+          options: ["Onluq", "İkilik", "Səkkizlik", "Rum"],
+          correct: 1,
+        },
+        {
+          id: 3,
+          topic: "Aparat Təminatı",
+          text: "3. Kompüterin 'beyni' sayılan qurğu hansıdır?",
+          options: ["RAM", "HDD", "CPU", "Videokart"],
+          correct: 2,
+        },
+        {
+          id: 4,
+          topic: "Proqram Təminatı",
+          text: "4. Tətbiqi proqramlara hansı aiddir?",
+          options: ["Windows 10", "MS Word", "Linux", "BIOS"],
+          correct: 1,
+        },
+        {
+          id: 5,
+          topic: "Python",
+          text: "5. Python dilində ekrana məlumat çıxarmaq üçün hansı funksiya istifadə olunur?",
+          options: ["input()", "write()", "print()", "show()"],
+          correct: 2,
+        },
+        {
+          id: 6,
+          topic: "Şəbəkələr",
+          text: "6. LAN nə deməkdir?",
+          options: [
+            "Qlobal Şəbəkə",
+            "Lokal Şəbəkə",
+            "Simsiz Şəbəkə",
+            "Metropol Şəbəkə",
+          ],
+          correct: 1,
+        },
+        {
+          id: 7,
+          topic: "Təhlükəsizlik",
+          text: "7. Kompüter viruslarına qarşı mübarizə aparan proqramlar necə adlanır?",
+          options: ["Arxivatorlar", "Antiviruslar", "Drayverlər", "Brauzerlər"],
+          correct: 1,
+        },
+        {
+          id: 8,
+          topic: "İnternet",
+          text: "8. www nəyin qısaltmasıdır?",
+          options: [
+            "World Web Wide",
+            "World Wide Web",
+            "Wide World Web",
+            "Web Wide World",
+          ],
+          correct: 1,
+        },
+        {
+          id: 9,
+          topic: "Alqoritm",
+          text: "9. Alqoritmin hər bir addımının dəqiq olması hansı xassədir?",
+          options: ["Kütləvilik", "Nəticəlilik", "Müəyyənlik", "Diskretlik"],
+          correct: 2,
+        },
+        {
+          id: 10,
+          topic: "Verilənlər Bazası",
+          text: "10. Cədvəldə sətir nə adlanır?",
+          options: ["Sahə", "Yazı (Record)", "Açar", "İndeks"],
+          correct: 1,
+        },
+        {
+          id: 11,
+          topic: "Say Sistemləri",
+          text: "11. 10101 ikilik ədədinin onluq qarşılığı nədir?",
+          options: ["19", "21", "25", "15"],
+          correct: 1,
+        },
+        {
+          id: 12,
+          topic: "Kodlaşdırma",
+          text: "12. ASCII-də neçə simvol kodlaşdırıla bilər?",
+          options: ["128", "256", "65536", "1024"],
+          correct: 1,
+        },
+        {
+          id: 13,
+          topic: "Modelləşdirmə",
+          text: "13. Hansı informasiya modeli növü yoxdur?",
+          options: ["Verbal", "Riyazi", "Fiziki", "Kimyəvi"],
+          correct: 3,
+        },
+        {
+          id: 14,
+          topic: "Kompüter Qrafikası",
+          text: "14. Raster qrafikasının əsas elementi nədir?",
+          options: ["Xətt", "Piksel", "Fraktal", "Vektor"],
+          correct: 1,
+        },
+        {
+          id: 15,
+          topic: "Python",
+          text: "15. Hansı dəyişən tipi səhvdir?",
+          options: ["int", "string", "float", "double"],
+          correct: 3,
+        },
+        {
+          id: 16,
+          topic: "Əməliyyat Sistemləri",
+          text: "16. Hansı əməliyyat sistemi açıq qaynaq kodludur?",
+          options: ["Windows", "macOS", "Linux", "iOS"],
+          correct: 2,
+        },
+        {
+          id: 17,
+          topic: "Ofis Proqramları",
+          text: "17. Powerpoint proqramının uzantısı nədir?",
+          options: [".doc", ".xls", ".pptx", ".txt"],
+          correct: 2,
+        },
+        {
+          id: 18,
+          topic: "İnternet",
+          text: "18. Domen adında .edu nəyi bildirir?",
+          options: ["Ticarət", "Təhsil", "Hökumət", "Təşkilat"],
+          correct: 1,
+        },
+        {
+          id: 19,
+          topic: "Aparat Təminatı",
+          text: "19. İnformasiyanı kağıza çıxaran qurğu hansıdır?",
+          options: ["Skaner", "Printer", "Monitor", "Plotter"],
+          correct: 1,
+        },
+        {
+          id: 20,
+          topic: "Yaddaş",
+          text: "20. Keş yaddaş harada yerləşir?",
+          options: ["RAM-da", "HDD-də", "CPU daxilində", "Anakartda"],
+          correct: 2,
+        },
+        {
+          id: 21,
+          topic: "Alqoritm",
+          text: "21. Romb fiquru blok-sxemdə nəyi bildirir?",
+          options: ["Giriş-Çıxış", "Emal", "Şərt", "Başlanğıc"],
+          correct: 2,
+        },
+        {
+          id: 22,
+          topic: "Python",
+          text: "22. Dövr operatoru hansıdır?",
+          options: ["if", "def", "class", "while"],
+          correct: 3,
+        },
+        {
+          id: 23,
+          topic: "Şəbəkələr",
+          text: "23. Hansı topologiya daha etibarlıdır?",
+          options: ["Şin", "Halqa", "Ulduz", "Qarışıq"],
+          correct: 2,
+        },
+        {
+          id: 24,
+          topic: "Təhlükəsizlik",
+          text: "24. Spam nədir?",
+          options: [
+            "Virus növü",
+            "Lazımsız e-poçtlar",
+            "Antivirus",
+            "Haker hücumu",
+          ],
+          correct: 1,
+        },
+        {
+          id: 25,
+          topic: "Verilənlər Bazası",
+          text: "25. MS Access hansı tip proqramdır?",
+          options: [
+            "Qrafik redaktor",
+            "Verilənlər bazası",
+            "Əməliyyat sistemi",
+            "Brauzer",
+          ],
+          correct: 1,
+        },
+        {
+          id: 26,
+          topic: "Kodlaşdırma",
+          text: "26. Unicode standartı neçə baytdır?",
+          options: ["1", "2", "3", "4"],
+          correct: 1,
+        },
+        {
+          id: 27,
+          topic: "Say Sistemləri",
+          text: "27. Onaltılıq say sistemində A nəyə bərabərdir?",
+          options: ["10", "11", "12", "13"],
+          correct: 0,
+        },
+        {
+          id: 28,
+          topic: "İnformasiya",
+          text: "28. İnformasiya prosesi hansıdır?",
+          options: ["Saxlanması", "Ötürülməsi", "Emalı", "Hamısı"],
+          correct: 3,
+        },
+        {
+          id: 29,
+          topic: "Aparat Təminatı",
+          text: "29. Giriş qurğusu hansıdır?",
+          options: ["Monitor", "Printer", "Klaviatura", "Dinamik"],
+          correct: 2,
+        },
+        {
+          id: 30,
+          topic: "Ümumi",
+          text: "30. İnformatika elmi nəyi öyrənir?",
+          options: [
+            "Kompüterləri",
+            "İnformasiyanı",
+            "Robotları",
+            "Proqramları",
+          ],
+          correct: 1,
+        },
+      ];
+
+      let currentIdx = 0;
+      let userAnswers = new Array(questions.length).fill(null);
+      let timeLeft = 45 * 60;
+      let timerInterval;
+
+      const els = {
+        timer: document.getElementById("timer"),
+        palette: document.getElementById("palette"),
+        qNum: document.getElementById("q-number"),
+        qTopic: document.getElementById("q-topic"),
+        qText: document.getElementById("q-text"),
+        options: document.getElementById("options"),
+        prevBtn: document.getElementById("prevBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+        resultScreen: document.getElementById("result-screen"),
+        scoreText: document.getElementById("score-text"),
+        resultMsg: document.getElementById("result-msg"),
+      };
+
+      function init() {
+        createPalette();
+        loadQuestion(0);
+        startTimer();
+      }
+
+      function createPalette() {
+        els.palette.innerHTML = "";
+        questions.forEach((_, i) => {
+          const dot = document.createElement("div");
+          dot.className = "q-dot";
+          dot.innerText = i + 1;
+          dot.onclick = () => loadQuestion(i);
+          dot.id = `dot-${i}`;
+          els.palette.appendChild(dot);
+        });
+      }
+
+      function loadQuestion(index) {
+        currentIdx = index;
+        const q = questions[index];
+
+        els.qNum.innerText = index + 1;
+        els.qTopic.innerText = "Mövzu: " + q.topic;
+        els.qText.innerText = q.text;
+
+        els.prevBtn.disabled = index === 0;
+        els.nextBtn.innerText =
+          index === questions.length - 1 ? "Bitir" : "İrəli";
+        if (index === questions.length - 1)
+          els.nextBtn.setAttribute("onclick", "finishExam()");
+        else els.nextBtn.setAttribute("onclick", "changeQuestion(1)");
+
+        document
+          .querySelectorAll(".q-dot")
+          .forEach((d) => d.classList.remove("active"));
+        document.getElementById(`dot-${index}`).classList.add("active");
+
+        els.options.innerHTML = "";
+        q.options.forEach((opt, i) => {
+          const div = document.createElement("div");
+          div.className = "option";
+          if (userAnswers[index] === i) div.classList.add("selected");
+
+          div.innerHTML = `<span>${String.fromCharCode(65 + i)}) ${opt}</span>`;
+          div.onclick = () => selectOption(index, i);
+          els.options.appendChild(div);
+        });
+      }
+
+      function selectOption(qIdx, optIdx) {
+        if (els.resultScreen.style.display === "flex") return;
+
+        userAnswers[qIdx] = optIdx;
+        document.getElementById(`dot-${qIdx}`).classList.add("answered");
+        loadQuestion(qIdx);
+      }
+
+      function changeQuestion(dir) {
+        const newIdx = currentIdx + dir;
+        if (newIdx >= 0 && newIdx < questions.length) loadQuestion(newIdx);
+      }
+
+      function startTimer() {
+        timerInterval = setInterval(() => {
+          timeLeft--;
+          const m = Math.floor(timeLeft / 60);
+          const s = timeLeft % 60;
+          els.timer.innerText = `${m}:${s < 10 ? "0" + s : s}`;
+          if (timeLeft <= 0) finishExam();
+        }, 1000);
+      }
+
+      function finishExam() {
+        clearInterval(timerInterval);
+
+        let correct = 0;
+        questions.forEach((q, i) => {
+          if (userAnswers[i] === q.correct) correct++;
+        });
+
+        els.resultScreen.style.display = "flex";
+        els.scoreText.innerText = `${correct}/${questions.length}`;
+        els.resultMsg.innerText =
+          correct > 25 ? "Əla nəticə! 🎉" : "Daha çox çalışmalısan.";
+      }
+
+      function showReview() {
+        els.resultScreen.style.display = "none";
+
+        questions.forEach((q, i) => {
+          const dot = document.getElementById(`dot-${i}`);
+          if (userAnswers[i] === q.correct) dot.classList.add("correct");
+          else dot.classList.add("wrong");
+        });
+
+        const originalLoad = loadQuestion;
+        loadQuestion = function (index) {
+          originalLoad(index);
+          const q = questions[index];
+          const opts = document.querySelectorAll(".option");
+
+          opts[q.correct].classList.add("correct");
+          if (userAnswers[index] !== null && userAnswers[index] !== q.correct) {
+            opts[userAnswers[index]].classList.add("wrong");
+          }
+        };
+
+        loadQuestion(0);
+      }
+
+      init();
+    </script>
+  </body>
+</html>

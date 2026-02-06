@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testlər</title>
+    <link rel="stylesheet" href="/testler/testler.css" />
+
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="main-navbar">
+      <div class="nav-container">
+        <a href="../index.html" class="logo">informatic</a>
+        <div class="mode-toggle" id="dark-mode-btn">
+          <i class="fa-solid fa-moon"></i>
+        </div>
+      </div>
+    </nav>
+
+    <div class="test-container" id="cardContainer">
+      <div class="test-card">
+        <img src="/img/quiz1.webp" alt="Sınaq" class="card-img" />
+        <div class="card-content">
+          <h3>Ümumi Sınaq 1</h3>
+          <p>Bütün bölmələri əhatə edən bu qarışıq sınaq vasitəsilə biliklərinizi kompleks şəkildə yoxlaya və zəif olduğunuz mövzuları dəqiq müəyyən edə bilərsiniz. İmtahan 25 sualdan ibarətdir və cavablandırmaq üçün 60 dəqiqə vaxt ayrılmışdır.</p>
+          <a href="test1.html" class="test-btn">Başla</a>
+        </div>
+      </div>
+      <div class="test-card">
+        <img src="/img/quiz2.webp" alt="Sınaq" class="card-img" />
+        <div class="card-content">
+          <h3>Ümumi Sınaq 2</h3>
+          <p>Bütün bölmələri əhatə edən bu qarışıq sınaq vasitəsilə biliklərinizi kompleks şəkildə yoxlaya və zəif olduğunuz mövzuları dəqiq müəyyən edə bilərsiniz. İmtahan 25 sualdan ibarətdir və cavablandırmaq üçün 60 dəqiqə vaxt ayrılmışdır.</p>
+          <a href="test2.html" class="test-btn">Başla</a>
+        </div>
+      </div>
+
+      <div class="test-card">
+        <img src="/img/quiz3.jpg" alt="Sınaq" class="card-img" />
+        <div class="card-content">
+          <h3>Ümumi Sınaq 3</h3>
+          <p>Bütün bölmələri əhatə edən bu qarışıq sınaq vasitəsilə biliklərinizi kompleks şəkildə yoxlaya və zəif olduğunuz mövzuları dəqiq müəyyən edə bilərsiniz. İmtahan 25 sualdan ibarətdir və cavablandırmaq üçün 60 dəqiqə vaxt ayrılmışdır.</p>
+          <a href="test3.html" class="test-btn">Başla</a>
+        </div>
+      </div>
+      <div id="extraCards" class="extra-cards">
+        <div class="test-card">
+          <img src="/img/quzi4.jpg" alt="Şəbəkə" class="card-img" />
+          <div class="card-content">
+            <h3>Ümumi Sınaq 4</h3>
+            <p>Bütün bölmələri əhatə edən bu qarışıq sınaq vasitəsilə biliklərinizi kompleks şəkildə yoxlaya və zəif olduğunuz mövzuları dəqiq müəyyən edə bilərsiniz. İmtahan 25 sualdan ibarətdir və cavablandırmaq üçün 60 dəqiqə vaxt ayrılmışdır.</p>
+            <a href="test4.html" class="test-btn">Başla</a>
+          </div>
+        </div>
+        <div class="test-card">
+          <img src="/img/quiz5.jpg" alt="Təhlükəsizlik" class="card-img" />
+          <div class="card-content">
+            <h3>Ümumi Sınaq 5</h3>
+            Bütün bölmələri əhatə edən bu qarışıq sınaq vasitəsilə biliklərinizi kompleks şəkildə yoxlaya və zəif olduğunuz mövzuları dəqiq müəyyən edə bilərsiniz. İmtahan 25 sualdan ibarətdir və cavablandırmaq üçün 60 dəqiqə vaxt ayrılmışdır.</p>
+            <a href="test5.html" class="test-btn">Başla</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="show-more-wrapper">
+      <button id="toggleBtn" class="toggle-btn">
+        <span>Daha çox göstər</span>
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </div>
+  </body>
+  <script>
+    const modeBtn = document.getElementById("dark-mode-btn");
+    const body = document.body;
+    const modeIcon = modeBtn.querySelector("i");
+
+    if (localStorage.getItem("theme") === "dark") {
+      body.classList.add("dark-mode");
+      modeIcon.classList.replace("fa-moon", "fa-sun");
+    }
+
+    modeBtn.addEventListener("click", () => {
+      body.classList.toggle("dark-mode");
+      const isDark = body.classList.contains("dark-mode");
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+
+      if (isDark) {
+        modeIcon.classList.replace("fa-moon", "fa-sun");
+      } else {
+        modeIcon.classList.replace("fa-sun", "fa-moon");
+      }
+    });
+
+    const toggleBtn = document.getElementById("toggleBtn");
+    const extraCards = document.getElementById("extraCards");
+    const btnText = toggleBtn.querySelector("span");
+
+    toggleBtn.addEventListener("click", () => {
+      const isOpen = extraCards.classList.toggle("open");
+      toggleBtn.classList.toggle("active");
+
+      if (isOpen) {
+        btnText.innerText = "Daha az göstər";
+      } else {
+        btnText.innerText = "Daha çox göstər";
+        setTimeout(() => {
+          window.scrollTo({
+            top: toggleBtn.offsetTop - 600,
+            behavior: "smooth",
+          });
+        }, 300);
+      }
+    });
+  </script>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Playground</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pyodide/0.24.1/pyodide.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="main-navbar">
+      <div class="nav-container">
+        <a href="../index.html" class="logo">informatic</a>
+        <div class="mode-toggle" id="dark-mode-btn">
+          <i class="fa-solid fa-moon"></i>
+        </div>
+      </div>
+    </nav>
+
+    
+    <div class="container">
+      <header class="header">
+        <h1>Python Playground</h1>
+        <p>
+          Python kodunu heçbir əlavə quraşdırma olmadan brauzerinizdə işə salın!
+        </p>
+      </header>
+
+      <div class="controls">
+        <button id="runButton" class="run-button" onclick="runCode()">
+          ▶ İşə sal
+        </button>
+        <div id="status" class="status loading">
+          <strong
+            ><i
+              style="
+                font-family: &quot;Times New Roman&quot;, Times, serif;
+                font-size: 16px;
+              "
+              >i</i
+            ></strong
+          >
+          &nbsp Əgər kodu işə saldıqda xəta baş verərsə 5 saniyə gözləyib
+          yenidən cəhd edin
+        </div>
+      </div>
+
+      <div class="playground">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Kod Editoru</div>
+            <button
+              onclick="clearInput()"
+              style="
+                background: none;
+                border: none;
+                color: var(--text-secondary);
+                cursor: pointer;
+                font-size: 0.9rem;
+              "
+            >
+              Təmizlə
+            </button>
+          </div>
+          <div class="code-editor">
+            <textarea
+              id="codeInput"
+              class="code-input"
+              placeholder="Kodunuzu buraya yazın..."
+              spellcheck="false"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Nəticə</div>
+            <button
+              onclick="clearOutput()"
+              style="
+                background: none;
+                border: none;
+                color: var(--text-secondary);
+                cursor: pointer;
+                font-size: 0.9rem;
+              "
+            >
+              Təmizlə
+            </button>
+          </div>
+          <div class="output-panel">
+            <div id="output" class="output-area"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/pyodide.js"></script>
+
+    <script src="index.js"></script>
+    <script src="../script.js"></script>
+  </body>
+</html>

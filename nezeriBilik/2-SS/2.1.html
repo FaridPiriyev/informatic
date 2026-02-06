@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.1 - Mövqesiz Say Sistemləri</title>
+    <link rel="stylesheet" href="../qaydaText.css">
+    <link rel="stylesheet" href="../nezeri.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <nav class="main-navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">informatic</a>
+            <div class="mode-toggle" id="dark-mode-btn">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 100px;">
+        <a class="geri" href="../nezeriBilik.html">
+            <i class="fa-solid fa-arrow-left-long"></i> &nbsp; Geri
+        </a>
+        
+        <h1>2.1. Mövqesiz Say Sistemləri</h1>
+        
+        <div class="qayda-content">
+            <section>
+                <h3>Anlayış</h3>
+                <p>Mövqesiz say sistemlərində rəqəmin yazılışındakı yeri onun ifadə etdiyi miqdarı dəyişmir. Məsələn, Roma rəqəmlərində **X** həmişə 10 deməkdir.</p>
+            </section>
+
+            <section>
+                <h3>Roma Rəqəmləri (Əsas Simvollar)</h3>
+                <p>Roma sistemində 7 əsas simvol var:</p>
+                <table style="width: 100%; border-collapse: collapse; margin: 10px 0; text-align: center;">
+                    <tr style="background: var(--primary-color); color: white;">
+                        <th>I</th><th>V</th><th>X</th><th>L</th><th>C</th><th>D</th><th>M</th>
+                    </tr>
+                    <tr>
+                        <td>1</td><td>5</td><td>10</td><td>50</td><td>100</td><td>500</td><td>1000</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section>
+                <h3>Yazılış Qaydaları</h3>
+                <ul>
+                    <li><strong>Toplama:</strong> Böyük rəqəmdən sonra kiçik gələrsə toplanır: $VI = 5 + 1 = 6$</li>
+                    <li><strong>Çıxma:</strong> Böyük rəqəmdən əvvəl kiçik gələrsə çıxılır: $IV = 5 - 1 = 4$</li>
+                    <li><strong>Məhdudiyyət:</strong> Eyni rəqəm ardıcıl olaraq ən çox 3 dəfə yazıla bilər ($XXX=30$, amma 40 üçün $XXXX$ yox, $XL$ yazılır).</li>
+                </ul>
+            </section>
+        </div>
+
+        <h2>Mövzu üzrə testlər</h2>
+        
+        <div class="sual-box">
+            <p><strong>Sual 1:</strong> Roma rəqəmləri ilə verilmiş <strong>MCLXIV</strong> ədədini onluq say sistemində yazın.</p>
+            <ul>
+                <li>A) 1164</li>
+                <li>B) 1664</li>
+                <li>C) 1146</li>
+                <li>D) 1064</li>
+            </ul>
+            <p><strong>İzah:</strong> $M(1000) + C(100) + L(50) + X(10) + IV(4) = 1164$. <br><em>Cavab: A</em></p>
+        </div>
+
+        <div class="sual-box">
+            <p><strong>Sual 2:</strong> Aşağıdakılardan hansı mövqesiz say sistemidir?</p>
+            <ul>
+                <li>A) İkilik</li>
+                <li>B) Onluq</li>
+                <li>C) Roma</li>
+                <li>D) Səkkizlik</li>
+            </ul>
+            <p><em>Cavab: C</em></p>
+        </div>
+    </div>
+    <script src="../nezeri.js"></script>
+</body>
+</html>
